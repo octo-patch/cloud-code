@@ -38,6 +38,33 @@
           },
           "limit": { "context": 1000000 }
         },
+        "MiniMax-M4": {
+          "name": "MiniMax-M4",
+          "body": {
+            "reasoning_effort": "max"
+          },
+          "capabilities": {
+            "input": ["text", "image", "video"],
+            "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["low", "medium", "high", "xhigh", "max"]
+            }
+          },
+          "variants": [
+            { "id": "low", "body": { "reasoning_effort": "low" } },
+            { "id": "medium", "body": { "reasoning_effort": "medium" } },
+            { "id": "high", "body": { "reasoning_effort": "high" } },
+            { "id": "xhigh", "body": { "reasoning_effort": "xhigh" } },
+            { "id": "max", "body": { "reasoning_effort": "max" } }
+          ],
+          "cost": {
+            "input": 0.8,
+            "output": 3.1,
+            "cache": { "read": 0.05 }
+          },
+          "limit": { "context": 1000000, "output": 262144 }
+        },
         "MiniMax-M3": {
           "name": "MiniMax-M3",
           "capabilities": {
@@ -101,6 +128,33 @@
             "cache": { "read": 0.015 }
           },
           "limit": { "context": 1000000 }
+        },
+        "MiniMax-M4": {
+          "name": "MiniMax-M4",
+          "body": {
+            "reasoning_effort": "max"
+          },
+          "capabilities": {
+            "input": ["text", "image", "video"],
+            "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["low", "medium", "high", "xhigh", "max"]
+            }
+          },
+          "variants": [
+            { "id": "low", "body": { "reasoning_effort": "low" } },
+            { "id": "medium", "body": { "reasoning_effort": "medium" } },
+            { "id": "high", "body": { "reasoning_effort": "high" } },
+            { "id": "xhigh", "body": { "reasoning_effort": "xhigh" } },
+            { "id": "max", "body": { "reasoning_effort": "max" } }
+          ],
+          "cost": {
+            "input": 0.8,
+            "output": 3.1,
+            "cache": { "read": 0.05 }
+          },
+          "limit": { "context": 1000000, "output": 262144 }
         },
         "MiniMax-M3": {
           "name": "MiniMax-M3",
@@ -166,6 +220,33 @@
           },
           "limit": { "context": 1000000 }
         },
+        "MiniMax-M4": {
+          "name": "MiniMax-M4",
+          "body": {
+            "output_config": { "effort": "max" }
+          },
+          "capabilities": {
+            "input": ["text", "image", "video"],
+            "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["low", "medium", "high", "xhigh", "max"]
+            }
+          },
+          "variants": [
+            { "id": "low", "body": { "output_config": { "effort": "low" } } },
+            { "id": "medium", "body": { "output_config": { "effort": "medium" } } },
+            { "id": "high", "body": { "output_config": { "effort": "high" } } },
+            { "id": "xhigh", "body": { "output_config": { "effort": "xhigh" } } },
+            { "id": "max", "body": { "output_config": { "effort": "max" } } }
+          ],
+          "cost": {
+            "input": 0.8,
+            "output": 3.1,
+            "cache": { "read": 0.05 }
+          },
+          "limit": { "context": 1000000, "output": 262144 }
+        },
         "MiniMax-M3": {
           "name": "MiniMax-M3",
           "capabilities": {
@@ -230,6 +311,33 @@
           },
           "limit": { "context": 1000000 }
         },
+        "MiniMax-M4": {
+          "name": "MiniMax-M4",
+          "body": {
+            "output_config": { "effort": "max" }
+          },
+          "capabilities": {
+            "input": ["text", "image", "video"],
+            "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["low", "medium", "high", "xhigh", "max"]
+            }
+          },
+          "variants": [
+            { "id": "low", "body": { "output_config": { "effort": "low" } } },
+            { "id": "medium", "body": { "output_config": { "effort": "medium" } } },
+            { "id": "high", "body": { "output_config": { "effort": "high" } } },
+            { "id": "xhigh", "body": { "output_config": { "effort": "xhigh" } } },
+            { "id": "max", "body": { "output_config": { "effort": "max" } } }
+          ],
+          "cost": {
+            "input": 0.8,
+            "output": 3.1,
+            "cache": { "read": 0.05 }
+          },
+          "limit": { "context": 1000000, "output": 262144 }
+        },
         "MiniMax-M3": {
           "name": "MiniMax-M3",
           "capabilities": {
@@ -256,6 +364,116 @@
             }
           ],
           "limit": { "context": 1000000 }
+        }
+      }
+    }
+  },
+  "provider": {
+    "minimax-openai": {
+      "name": "MiniMax OpenAI-compatible (Global)",
+      "env": ["MINIMAX_API_KEY"],
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "https://api.minimax.io/v1"
+      },
+      "models": {
+        "MiniMax-M4": {
+          "name": "MiniMax-M4",
+          "reasoning": true,
+          "modalities": {
+            "input": ["text", "image", "video"],
+            "output": ["text"]
+          },
+          "cost": {
+            "input": 0.8,
+            "output": 3.1,
+            "cache_read": 0.05
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 262144
+          }
+        }
+      }
+    },
+    "minimax-openai-cn": {
+      "name": "MiniMax OpenAI-compatible (China)",
+      "env": ["MINIMAX_API_KEY"],
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "https://api.minimaxi.com/v1"
+      },
+      "models": {
+        "MiniMax-M4": {
+          "name": "MiniMax-M4",
+          "reasoning": true,
+          "modalities": {
+            "input": ["text", "image", "video"],
+            "output": ["text"]
+          },
+          "cost": {
+            "input": 0.8,
+            "output": 3.1,
+            "cache_read": 0.05
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 262144
+          }
+        }
+      }
+    },
+    "minimax-anthropic": {
+      "name": "MiniMax Anthropic-compatible (Global)",
+      "env": ["MINIMAX_API_KEY"],
+      "npm": "@ai-sdk/anthropic",
+      "options": {
+        "baseURL": "https://api.minimax.io/anthropic/v1"
+      },
+      "models": {
+        "MiniMax-M4": {
+          "name": "MiniMax-M4",
+          "reasoning": true,
+          "modalities": {
+            "input": ["text", "image", "video"],
+            "output": ["text"]
+          },
+          "cost": {
+            "input": 0.8,
+            "output": 3.1,
+            "cache_read": 0.05
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 262144
+          }
+        }
+      }
+    },
+    "minimax-anthropic-cn": {
+      "name": "MiniMax Anthropic-compatible (China)",
+      "env": ["MINIMAX_API_KEY"],
+      "npm": "@ai-sdk/anthropic",
+      "options": {
+        "baseURL": "https://api.minimaxi.com/anthropic/v1"
+      },
+      "models": {
+        "MiniMax-M4": {
+          "name": "MiniMax-M4",
+          "reasoning": true,
+          "modalities": {
+            "input": ["text", "image", "video"],
+            "output": ["text"]
+          },
+          "cost": {
+            "input": 0.8,
+            "output": 3.1,
+            "cache_read": 0.05
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 262144
+          }
         }
       }
     }
